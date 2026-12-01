@@ -1,0 +1,10 @@
+[Unit]
+Description=Run MNQ 1m Safety & MAE/MFE Monitor during US RTH (offset :15s)
+
+[Timer]
+OnCalendar=Mon..Fri 09..16:*:15 America/New_York
+AccuracySec=2s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

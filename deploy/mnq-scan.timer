@@ -1,0 +1,10 @@
+[Unit]
+Description=Run MNQ 5m Scanner right after 5m bar closes during US RTH (offset :35s)
+
+[Timer]
+OnCalendar=Mon..Fri 09..15:00/5:35 America/New_York
+AccuracySec=2s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

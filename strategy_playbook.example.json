@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "parent_version": null,
+  "authored_by": "example",
+  "summary": "Conservative single-contract opening-range VWAP pullback example playbook for MNQ Demo evaluation.",
+  "changelog": "Initial conservative example playbook.",
+  "global_rules": {
+    "opening_range_wait_minutes": 15,
+    "avoid_session_buckets": [
+      "lunch_chop"
+    ],
+    "max_trades_per_day": 3,
+    "cooldown_minutes_after_loss": 20,
+    "cooldown_minutes_after_win": 10,
+    "min_net_rr": 1.8,
+    "default_qty": 1,
+    "max_spread_ticks": 4
+  },
+  "setups": [
+    {
+      "id": "opening_range_vwap_pullback",
+      "name": "Opening-Range VWAP Pullback",
+      "family": "vwap_pullback",
+      "enabled": true,
+      "direction": "both",
+      "order_type": "Market",
+      "qty": 1,
+      "atr_stop_mult": 1.0,
+      "atr_target_mult": 2.0,
+      "min_atr_5m": 6.0,
+      "max_atr_5m": 60.0,
+      "min_vol_ratio": 0.9,
+      "allowed_sessions": [
+        "open_drive",
+        "mid_morning"
+      ],
+      "hypothesis": "After the initial 15-minute opening range forms, pullbacks to session VWAP in the prevailing intraday trend offer bounded-risk continuation entries.",
+      "params": {
+        "ema_fast": 9,
+        "ema_slow": 21,
+        "pullback_atr_mult": 0.45,
+        "orb_minutes": 15,
+        "lookback_bars": 14,
+        "vwap_ext_atr": 1.8,
+        "min_delta_ratio": 0.05
+      }
+    }
+  ]
+}

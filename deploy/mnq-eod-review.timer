@@ -1,0 +1,10 @@
+[Unit]
+Description=Run MNQ End-of-Day Review & Playbook Evolution at 4:15 PM ET (Mon-Fri)
+
+[Timer]
+OnCalendar=Mon..Fri 16:15:00 America/New_York
+AccuracySec=5s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

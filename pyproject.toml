@@ -1,0 +1,19 @@
+[project]
+name = "ninjatrader-mcp-agent"
+version = "0.1.0"
+description = "Autonomous MNQ futures demo agent over NinjaTrader Demo MCP with deterministic Python risk rails."
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.32,<3",
+    "google-genai>=3.5.0",
+    "tzdata>=2024.1; sys_platform == 'win32'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

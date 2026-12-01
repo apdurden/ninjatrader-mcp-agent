@@ -1,0 +1,15 @@
+[Unit]
+Description=MNQ Demo Futures Agent - 5m RTH Playbook Scanner & Gemini Entry Gate
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=mnq
+WorkingDirectory=/opt/ninjatrader-mcp-agent
+Environment=HOME=/opt/ninjatrader-mcp-agent
+Environment=PATH=/opt/ninjatrader-mcp-agent/.venv/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-/opt/ninjatrader-mcp-agent/.env
+ExecStart=/opt/ninjatrader-mcp-agent/.venv/bin/python -m mnq_agent.cli scan
+TimeoutStartSec=4min
+TimeoutStopSec=15s

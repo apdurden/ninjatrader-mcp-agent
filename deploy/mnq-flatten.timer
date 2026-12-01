@@ -1,0 +1,12 @@
+[Unit]
+Description=Dedicated Pre-Close Flatten Guard (3:55/3:57 PM ET & 12:55 PM ET Early Close)
+
+[Timer]
+OnCalendar=Mon..Fri 12:55:00 America/New_York
+OnCalendar=Mon..Fri 15:55:00 America/New_York
+OnCalendar=Mon..Fri 15:57:00 America/New_York
+AccuracySec=2s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

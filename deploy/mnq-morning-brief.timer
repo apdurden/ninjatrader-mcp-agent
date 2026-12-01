@@ -1,0 +1,10 @@
+[Unit]
+Description=Run MNQ Pre-Market Macro Brief at 8:15 AM ET (Mon-Fri)
+
+[Timer]
+OnCalendar=Mon..Fri 08:15:00 America/New_York
+AccuracySec=5s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

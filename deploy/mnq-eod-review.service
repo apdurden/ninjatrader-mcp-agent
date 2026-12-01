@@ -1,0 +1,15 @@
+[Unit]
+Description=MNQ Demo Futures Agent - End-of-Day Summary & Strategy Playbook Evolution (4:15 PM ET)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=mnq
+WorkingDirectory=/opt/ninjatrader-mcp-agent
+Environment=HOME=/opt/ninjatrader-mcp-agent
+Environment=PATH=/opt/ninjatrader-mcp-agent/.venv/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=-/opt/ninjatrader-mcp-agent/.env
+ExecStart=/opt/ninjatrader-mcp-agent/.venv/bin/python -m mnq_agent.cli evolve
+TimeoutStartSec=8min
+TimeoutStopSec=20s
